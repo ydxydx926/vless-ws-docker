@@ -33,8 +33,101 @@ uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
 
-###2. 配置环境变量bash
+2. 配置环境变量bash
+
 cp .env.example .env
 nano .env   # 填入你的 UUID 和随机路径
 
+3. 启动服务（选择内核）使用 Xray：bash
 
+docker compose --profile xray up -d --build
+
+使用 sing-box（推荐）：bash
+
+docker compose --profile sing-box up -d --build
+
+环境变量说明环境变量
+必填
+默认值
+说明
+UUID
+是
+无
+VLESS 用户的唯一标识符（UUID）。必须设置。
+PORT
+否
+8080
+容器内部监听端口。
+WS_PATH
+否
+/vless
+WebSocket 路径，强烈建议改为随机路径（如 /vless-a8f3k2p9）。
+LOG_LEVEL
+否
+warning
+日志级别：debug / info / warning / error / none。
+
+.env 示例：bash
+
+UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+PORT=8080
+WS_PATH=/vless-a8f3k2p9
+LOG_LEVEL=warning
+
+客户端配置地址：服务器 IP 或域名
+端口：映射的端口（默认 8080）
+协议：VLESS
+UUID：你设置的 UUID
+传输：WebSocket
+路径：你设置的 WS_PATH
+TLS：关闭（前面有反代/CDN 再开启）
+
+分享链接示例：
+
+vless://UUID@IP:8080?encryption=none&security=none&type=ws&path=%2Fvless-a8f3k2p9#VLESS-WS
+
+内核选择建议特性
+Xray
+sing-box
+成熟稳定
+非常成熟
+较新但活跃
+资源占用
+稍高
+更轻量
+配置可读性
+中等
+更好
+后续扩展性
+强
+更强
+推荐场景
+追求稳定
+追求现代化与轻量
+
+常见命令bash
+
+# 查看日志
+docker compose logs -f
+
+# 停止服务
+docker compose --profile xray down
+docker compose --profile sing-box down
+
+# 更新镜像后重建
+docker compose --profile sing-box up -d --build
+
+LicenseMIT
+
+---
+
+### 2. .env.example
+
+```bash
+# 必填
+UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
+# 可选
+PORT=8080
+WS_PATH=/vless
+LOG_LEVEL=warning

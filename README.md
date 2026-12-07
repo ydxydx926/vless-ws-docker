@@ -32,3 +32,10 @@
 uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
+
+2. 配置环境变量bash
+
+cp .env.example .env
+nano .env   # 填入你的 UUID 和随机路径
+
+

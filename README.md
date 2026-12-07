@@ -32,14 +32,3 @@
 uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
-
----
-
-## 功能特点
-
-- 同时支持 Xray 和 sing-box 两个后端
-- 完全通过环境变量配置
-- 支持自定义端口与 WebSocket 路径
-- 内置健康检查
-- Docker Compose 一键切换内核
-- 轻量、启动快速

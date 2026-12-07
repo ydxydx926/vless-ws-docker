@@ -32,5 +32,3 @@
 uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
-
-### 1. 生成 UUID

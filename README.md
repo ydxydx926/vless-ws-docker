@@ -32,3 +32,13 @@
 uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
+
+### 2. 配置环境变量
+```bash
+cp .env.example .env
+nano .env   # 填入你的 UUID 和随机路径
+
+### 3. 启动服务（选择内核）
+#### xray
+```bash
+docker compose --profile xray up -d --build

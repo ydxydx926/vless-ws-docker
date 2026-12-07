@@ -33,5 +33,4 @@ uuidgen
 # 或
 cat /proc/sys/kernel/random/uuid
 
-cp .env.example .env
-nano .env   # 填入你的 UUID 和随机路径
+### 1. 生成 UUID
